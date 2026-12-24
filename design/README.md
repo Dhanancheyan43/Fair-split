@@ -1,0 +1,1 @@
+Drag FairSplit.svg into a Figma Design canvas for six grouped screens. For native editable text and frames, import manifest.json as a development plugin in Figma Desktop and run FairSplit screens on a blank page. The design is static. Open index.html from the source package for the interactive prototype.
