@@ -1,0 +1,14 @@
+(async()=>{
+const screens=[["Set loan terms", "\u20b950,000", "Equipment loan", [["Borrower", "Meera"], ["Purpose", "Bakery oven"], ["Term", "6 months"], ["Other offer", "18%"], ["Lender minimum", "7%"], ["Cash at maturity", "\u20b960,000"]], "Compare rates"], ["Compare rates", "12%", "Suggested annual rate", [["Interest", "\u20b93,000"], ["Upfront fee", "\u20b9250"], ["Total cost", "\u20b93,250"], ["Borrower saves", "\u20b91,250"], ["Extra interest", "\u20b91,250"], ["Due in month six", "\u20b953,000"]], "Review terms"], ["Review terms", "\u20b953,000", "Due in six months", [["Borrower", "Meera"], ["Paid separately", "\u20b9250"], ["Lender", "Arjun"], ["Principal at risk", "\u20b950,000"], ["Meera accepts", "Yes"], ["Arjun accepts", "Yes"]], "Simulate funding"], ["Fund the loan", "\u20b950,000", "Principal released", [["From", "Arjun"], ["Via", "Lender escrow"], ["To", "Meera"], ["Separate fee", "\u20b9250"], ["Status", "Funded"], ["Due", "\u20b953,000"]], "Simulate repayment"], ["Full repayment", "\u20b953,000", "Returned to Arjun", [["From", "Meera"], ["Via", "Borrower escrow"], ["Principal", "\u20b950,000"], ["Gross interest", "\u20b93,000"], ["Meera saves", "\u20b91,250"], ["Loan status", "Closed"]], "New example"], ["Default scenario", "\u20b950,000", "Principal lost", [["Amount due", "\u20b953,000"], ["Recovery", "\u20b90"], ["Interest received", "\u20b90"], ["Arjun loses", "\u20b950,000"], ["Debt status", "Unpaid"], ["Returns", "At risk"]], "Edit terms"]];
+for(const style of ['Regular','Bold'])await figma.loadFontAsync({family:'Inter',style});
+const paint=h=>[{type:'SOLID',color:{r:parseInt(h.slice(0,2),16)/255,g:parseInt(h.slice(2,4),16)/255,b:parseInt(h.slice(4),16)/255}}];
+const frames=screens.map(([title,num,sub,rows,action],i)=>{
+ const frame=figma.createFrame(); frame.name=title; frame.x=i*440; frame.resize(390,844); frame.fills=paint('09131f');
+ function label(s,x,y,size,c='ffffff',bold=false,right=false){let t=figma.createText();frame.appendChild(t);t.fontName={family:'Inter',style:bold?'Bold':'Regular'};t.fontSize=size;t.characters=s;t.x=right?x-t.width:x;t.y=y;t.fills=paint(c);return t}
+ function rect(x,y,w,h,c,r){const n=figma.createRectangle();frame.appendChild(n);n.resize(w,h);n.x=x;n.y=y;n.cornerRadius=r;n.fills=paint(c)}
+ label('FairSplit',24,30,23,'78f4c5',true); label('DEMO',365,36,13,'c3adff',true,true);label(title,24,108,30,'ffffff',true);
+ rect(22,178,346,146,'142538',22);label(num,42,200,46,'78f4c5',true);label(sub,43,266,17,'bed0df');
+ rows.forEach(([s,v],j)=>{label(s,25,362+52*j,16,'bed0df');label(v,365,362+52*j,16,'ffffff',true,true);rect(25,397+52*j,340,1,'314155',0)});
+ rect(22,708,346,58,'78f4c5',15);const t=label(action,0,726,17,'09131f',true);t.x=(390-t.width)/2; label('Simulation only. No funds move.',25,791,14,'bed0df');return frame});
+figma.viewport.scrollAndZoomIntoView(frames);figma.closePlugin('Created six FairSplit screens');
+})().catch(e=>figma.closePlugin(e.message));
